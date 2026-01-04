@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حياك | سياحة</title>
+  <meta name="description" content="أماكن الترفيه المقترحة: آي إم جي، القرية العالمية، عالم فيراري، ياس وورلد." />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Afeesh family (local) */
+    @font-face {
+      font-family: 'Afeesh';
+      src: url('afeesh/Afeesh-Aadi.woff2') format('woff2'),
+           url('afeesh/Afeesh-Aadi.woff') format('woff'),
+           url('afeesh/Afeesh-Aadi.ttf') format('truetype');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Afeesh';
+      src: url('afeesh/Afeesh-Mekalbaz.woff2') format('woff2'),
+           url('afeesh/Afeesh-Mekalbaz.woff') format('woff'),
+           url('afeesh/Afeesh-Mekalbaz.ttf') format('truetype');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Afeesh';
+      src: url('afeesh/Afeesh-NosMekalbaz.woff2') format('woff2'),
+           url('afeesh/Afeesh-NosMekalbaz.woff') format('woff'),
+           url('afeesh/Afeesh-NosMekalbaz.ttf') format('truetype');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Afeesh';
+      src: url('afeesh/Afeesh-NosMesalwa.woff2') format('woff2'),
+           url('afeesh/Afeesh-NosMesalwa.woff') format('woff'),
+           url('afeesh/Afeesh-NosMesalwa.ttf') format('truetype');
+      font-weight: 300; font-style: normal; font-display: swap;
+    }
+
+    :root {
+      --bg: #f5f5f7; --card: #ffffff; --ink: #0f0f10; --muted: #6b7280; --line: #0f0f10; --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; background:var(--bg)}
+    body{margin:0; font-family:'Cairo', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink)}
+
+    .shell{width:100%; max-width:420px; margin:0 auto; padding:16px}
+    .card{background:var(--card); border:2px solid var(--line); border-radius:var(--radius); box-shadow:0 2px 0 #0f0f10}
+
+    header.brand{text-align:center; background:#16243d; color:#ffffff; padding:20px; position:relative}
+   
+    .logo-text {
+      font-family: 'Afeesh', sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: 2px;
+      color: #d4af37;
+    }
+    .logo-sub {
+      font-family: 'Afeesh', sans-serif;
+      font-weight: 600;
+      color: #94a3b8;
+      font-size: 20px;
+      margin-top: 2px;
+      letter-spacing: 3px;
+    }
+    .home-btn {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      color: #d4af37;
+      text-decoration: none;
+      font-size: 15px;
+      background-color: #0f0f10;
+      padding: 9px 12px;
+      border-radius: 999px;
+    }
+
+    .map{height:180px; border-radius:var(--radius); overflow:hidden; position:relative; border:2px solid var(--line)}
+    .map iframe{width:100%; height:100%; border:0}
+
+    .section-title{display:flex; align-items:center; justify-content:center; gap:10px; margin:14px 0 10px; font-weight:700; font-size:20px}
+    .section-title .emoji{font-size:22px}
+
+    /* List items */
+    .list{display:grid; gap:10px}
+    .item{display:grid; grid-template-columns: 36px 80px 1fr; align-items:center; gap:10px; border:2px solid var(--line); border-radius:999px; background:var(--card); padding:8px 12px}
+    .item{cursor:pointer; transition:background 0.2s}
+    .item:hover{background:#f5f5f7}
+    .pin{display:grid; place-items:center; font-size:22px}
+    .thumb{width:80px; height:48px; object-fit:cover; border-radius:8px; border:2px solid var(--line)}
+    .label{font-weight:700}
+
+    .info-panel{display:none; margin-top:10px; padding:14px; animation:fade 0.4s}
+    .info-panel.active{display:block}
+    .info-desc{font-size:14px; line-height:1.6; color:var(--muted); margin-bottom:16px}
+    .info-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    .info-box{background:var(--bg); padding:12px; border-radius:12px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px}
+    .ib-icon{font-size:24px; margin-bottom:4px}
+    .ib-label{font-size:12px; color:var(--muted); font-weight:600}
+    .ib-val{font-size:14px; font-weight:700; color:var(--ink)}
+    @keyframes fade{from{opacity:0; transform:translateY(-10px)}to{opacity:1; transform:translateY(0)}}
+
+    .bottom-search{padding:12px 0 18px}
+    .search{display:grid; grid-template-columns:28px 1fr; align-items:center; gap:8px; border:2px solid var(--line); border-radius:999px; padding:10px 12px; background:var(--card)}
+    .glass{text-align:center}
+    .search input{appearance:none; border:0; outline:0; background:transparent; width:100%; font:inherit; color:var(--ink)}
+    .search input::placeholder{color:var(--muted)}
+
+     footer {
+      background: #16243d;
+      color: #ffffff;
+      text-align: center;
+      font-size: 14px;
+      padding: 20px;
+    }
+
+    @media (min-width:768px){.shell{padding:24px} .map{height:220px}}
+
+    .error-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #ef4444;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 100;
+    }
+    .error-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="brand">
+    <a href="index.html" class="home-btn" aria-label="الرئيسية">Return to home page</a>
+    <div class="logo-text">حــــــيــــاك</div>
+    <div class="logo-sub">HAYYAK</div>
+  </header>
+  <div id="error-toast" class="error-toast"></div>
+  <main class="shell">
+          
+    <div class="map card" aria-label="خريطة">
+      <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=51.50,22.50,56.50,26.20&amp;layer=mapnik" title="Map"></iframe>
+    </div>
+
+    <div id="info-panel" class="card info-panel">
+      <h3 id="p-title" style="margin:0 0 8px"></h3>
+      <div id="p-desc" class="info-desc"></div>
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="ib-icon">🌡️</div>
+          <div class="ib-label">الجو</div>
+          <div class="ib-val" id="p-temp"></div>
+        </div>
+        <div class="info-box">
+          <div class="ib-icon">👥</div>
+          <div class="ib-label">الازدحام</div>
+          <div class="ib-val" id="p-crowd"></div>
+        </div>
+        <div class="info-box">
+          <div class="ib-icon">🕒</div>
+          <div class="ib-label">الاوقات</div>
+          <div class="ib-val" id="p-time"></div>
+        </div>
+        <div class="info-box">
+          <div class="ib-icon">💰</div>
+          <div class="ib-label">التكلفة</div>
+          <div class="ib-val" id="p-price"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title"><span class="emoji" aria-hidden="true">🗺️</span><span>سياحة</span></div>
+
+    <section class="list">
+      <article class="item" onclick="showPlace(25.1972, 55.2744, 'برج خليفة', '25°C', 'مزدحم', '8:00 ص - 11:00 م', '169 درهم', 'أطول مبنى في العالم.')">
+        <div class="pin">📍</div>
+         <img class="thumb" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZhZNpOd0uiFCqlaVLvXlFAybgYZO01RLzQA&s" alt="برج خليفة">
+        <div class="label">برج خليفة</div>
+      </article>
+      <article class="item" onclick="showPlace(25.3222, 55.3761, 'القصباء', '24°C', 'متوسط', 'مفتوح', 'مجاني', 'وجهة ترفيهية وقناة مائية.')">
+        <div class="pin">📍</div>
+        <img class="thumb" src="data:image/jpeg;base64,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" alt="القصباء" />
+        <div class="label">القصباء</div>
+      </article>
+      <article class="item" onclick="showPlace(25.3700, 56.3533, 'مدرج خورفكان', '23°C', 'خفيف', 'مفتوح', 'مجاني', 'تحفة معمارية رومانية الطراز.')">
+        <div class="pin">📍</div>
+        <img class="thumb" src="data:image/jpeg;base64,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" alt="مدرج خورفكان" />
+        <div class="label">مدرج خورفكان</div>
+      </article>
+      <article class="item" onclick="showPlace(25.1389, 56.3361, 'قلعة الفجيرة', '26°C', 'خفيف', '8:00 ص - 5:00 م', 'مجاني', 'قلعة تاريخية تقع في إمارة الفجيرة، وتوفر إطلالات رائعة على المدينة والمحيط.')">
+        <div class="pin">📍</div>
+        <img class="thumb" src="https://lh3.googleusercontent.com/gps-cs-s/AG0ilSzMr3P6dGlcNcgrpbld-NTTd-M30cYjpBmSWMeZlDnV7GNo-oWlebnmp5Vg0Gkda3rqAytFW0PQ2ejE8ihRAR-63FWUa-hYkJDB9iehvn73JmzqfOoEPvaLhicm6OQmV31cLLPg0w=w270-h312-n-k-no" alt="قلعة الفجيرة">
+        <div class="label">قلعة الفجيرة</div>
+      </article>
+    </section>
+
+    <div class="bottom-search">
+      <div class="search">
+        <div class="glass">🔍</div>
+        <input type="search" id="search-input" placeholder="ابحث عن أماكن سياحية" aria-label="ابحث عن أماكن سياحية" />
+      </div>
+    </div>
+  </main>
+  <footer aria-hidden="true">© حياك</footer>
+
+  <script>
+    let currentTitle = null;
+
+    function showPlace(lat, lon, title, temp, crowd, time, price, desc) {
+      const panel = document.getElementById('info-panel');
+
+      if (currentTitle === title && panel.classList.contains('active')) {
+        panel.classList.remove('active');
+        currentTitle = null;
+        return;
+      }
+
+      const f = 0.008; 
+      const bbox = `${lon-f},${lat-f},${lon+f},${lat+f}`;
+      document.querySelector('.map iframe').src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik`;
+      document.getElementById('p-title').innerText = title;
+      document.getElementById('p-temp').innerText = temp;
+      document.getElementById('p-crowd').innerText = crowd;
+      document.getElementById('p-time').innerText = time;
+      document.getElementById('p-price').innerText = price;
+      document.getElementById('p-desc').innerText = desc;
+      panel.classList.add('active');
+      currentTitle = title;
+
+      // Save to history
+      const item = { title, lat, lon, date: new Date().toISOString() };
+      let history = JSON.parse(localStorage.getItem('hayyak_history') || '[]');
+      history = history.filter(i => i.title !== title);
+      history.unshift(item);
+      if (history.length > 20) history.pop();
+      localStorage.setItem('hayyak_history', JSON.stringify(history));
+    }
+
+    let toastTimeout;
+    function showError(message) {
+      const toast = document.getElementById('error-toast');
+      toast.innerText = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3500);
+    }
+
+    // Database of places with custom details
+    const placesDB = {
+      // Abu Dhabi
+      "sheikh zayed grand mosque": { title: "جامع الشيخ زايد الكبير", desc: "تحفة معمارية إسلامية وأحد أكبر المساجد في العالم.", price: "مجاني", time: "9:00 ص - 10:00 م" },
+      "louvre abu dhabi": { title: "متحف اللوفر أبوظبي", desc: "متحف فني وحضاري عالمي في جزيرة السعديات.", price: "63 درهم", time: "10:00 ص - 6:30 م" },
+      "qasr al watan": { title: "قصر الوطن", desc: "قصر رئاسي ثقافي يبرز التراث المعماري العربي.", price: "60 درهم", time: "11:00 ص - 6:00 م" },
+      "emirates palace": { title: "قصر الإمارات", desc: "فندق فاخر ومعلم سياحي بارز في أبوظبي.", price: "مجاني (للزوار)", time: "مفتوح 24 ساعة" },
+      "yas island": { title: "جزيرة ياس", desc: "وجهة ترفيهية متكاملة تضم مدن ألعاب وحلبة سباق.", price: "متفاوت", time: "مفتوح" },
+      "ferrari world": { title: "عالم فيراري", desc: "أول مدينة ترفيهية تحمل علامة فيراري في العالم.", price: "325 درهم", time: "11:00 ص - 8:00 م" },
+      "warner bros. world": { title: "عالم وارنر براذرز", desc: "مدينة ترفيهية مغلقة تضم شخصيات وارنر براذرز.", price: "325 درهم", time: "11:00 ص - 8:00 م" },
+      "yas waterworld": { title: "ياس ووتروورلد", desc: "حديقة ألعاب مائية مستوحاة من التراث الإماراتي.", price: "295 درهم", time: "10:00 ص - 6:00 م" },
+      "yas marina circuit": { title: "حلبة مرسى ياس", desc: "موطن سباق جائزة الاتحاد للطيران الكبرى للفورمولا 1.", price: "متفاوت", time: "9:00 ص - 11:00 م" },
+      "saadiyat island": { title: "جزيرة السعديات", desc: "الوجهة الثقافية الرائدة في أبوظبي.", price: "مجاني", time: "مفتوح" },
+      "corniche beach": { title: "شاطئ الكورنيش", desc: "شاطئ خلاب يمتد على طول كورنيش أبوظبي.", price: "10 دراهم", time: "8:00 ص - 8:00 م" },
+      "mangrove national park": { title: "منتزه القرم الوطني", desc: "غابات القرم الطبيعية ومحمية بيئية.", price: "مجاني", time: "10:00 ص - 12:00 ص" },
+      "al ain oasis": { title: "واحة العين", desc: "أول موقع إماراتي يدرج في قائمة اليونسكو للتراث العالمي.", price: "مجاني", time: "9:00 ص - 5:00 م" },
+      "jebel hafeet": { title: "جبل حفيت", desc: "أعلى قمة في أبوظبي توفر إطلالات بانورامية.", price: "مجاني", time: "مفتوح" },
+      "al jahili fort": { title: "قلعة الجاهلي", desc: "حصن تاريخي ورمز للقوة في العين.", price: "مجاني", time: "9:00 ص - 5:00 م" },
+      "qasr al hosn": { title: "قصر الحصن", desc: "أقدم مبنى حجري في أبوظبي.", price: "30 درهم", time: "9:00 ص - 8:00 م" },
+      "al wathba fossil dunes": { title: "كثبان الوثبة الأحفورية", desc: "تكوينات رملية صخرية فريدة.", price: "مجاني", time: "مفتوح" },
+      "al wathba wetland reserve": { title: "محمية الوثبة للأراضي الرطبة", desc: "موطن لطيور الفلامنجو والحياة البرية.", price: "مجاني", time: "8:00 ص - 5:30 م" },
+      "sir bani yas island": { title: "جزيرة صير بني ياس", desc: "محمية طبيعية للحياة البرية.", price: "متفاوت", time: "مفتوح" },
+      "dalma island": { title: "جزيرة دلما", desc: "جزيرة تاريخية تشتهر بصيد اللؤلؤ.", price: "مجاني", time: "مفتوح" },
+      "marina mall abu dhabi": { title: "مارينا مول أبوظبي", desc: "مركز تسوق وترفيه بارز.", price: "مجاني", time: "10:00 ص - 10:00 م" },
+      "abu dhabi falcon hospital": { title: "مستشفى أبوظبي للصقور", desc: "أكبر مستشفى للصقور في العالم.", price: "متفاوت", time: "8:00 ص - 2:00 م" },
+      "capital gate": { title: "كابيتال جيت", desc: "البرج المائل الشهير في أبوظبي.", price: "غير متاح", time: "مكاتب" },
+      "al bateen palace": { title: "قصر البطين", desc: "أحد القصور الرئاسية.", price: "غير متاح", time: "غير متاح" },
+      "heritage village": { title: "القرية التراثية", desc: "قرية تقليدية تعرض نمط الحياة القديم.", price: "مجاني", time: "9:00 ص - 4:00 م" },
+      "reem island": { title: "جزيرة الريم", desc: "منطقة سكنية وتجارية حديثة.", price: "مجاني", time: "مفتوح" },
+      "hudayriyat island": { title: "جزيرة الحديريات", desc: "وجهة للرياضة والترفيه والشواطئ.", price: "مجاني", time: "مفتوح" },
+      "masdar city": { title: "مدينة مصدر", desc: "مدينة مستدامة تعتمد على الطاقة النظيفة.", price: "مجاني", time: "مفتوح" },
+      "zayed national museum": { title: "متحف زايد الوطني", desc: "متحف يروي قصة الشيخ زايد وتاريخ الإمارات.", price: "قريباً", time: "قريباً" },
+      "umm al emarat park": { title: "حديقة أم الإمارات", desc: "حديقة عائلية كبيرة ووجهة مجتمعية.", price: "10 دراهم", time: "8:00 ص - 12:00 ص" },
+      // Dubai
+
+
+      "burj khalifa": { title: "برج خليفة", desc: "أطول مبنى في العالم.", price: "169 درهم", time: "8:00 ص - 11:00 م" },
+      "dubai mall": { title: "دبي مول", desc: "أكبر مركز تسوق في العالم.", price: "مجاني", time: "10:00 ص - 12:00 ص" },
+      "palm jumeirah": { title: "نخلة جميرا", desc: "جزيرة اصطناعية على شكل نخلة.", price: "مجاني", time: "مفتوح" },
+      "burj al arab": { title: "برج العرب", desc: "فندق 7 نجوم وأيقونة دبي.", price: "متفاوت", time: "مفتوح" },
+      "dubai marina": { title: "دبي مارينا", desc: "منطقة سكنية وترفيهية راقية على القناة المائية.", price: "مجاني", time: "مفتوح" },
+      "jbr walk": { title: "ممشى جي بي آر", desc: "ممشى سياحي مليء بالمطاعم والمتاجر.", price: "مجاني", time: "مفتوح" },
+      "atlantis the palm": { title: "أتلانتس النخلة", desc: "منتجع فاخر يضم حديقة مائية.", price: "متفاوت", time: "مفتوح" },
+      "ain dubai": { title: "عين دبي", desc: "أكبر عجلة ترفيهية في العالم.", price: "130 درهم", time: "مغلق مؤقتاً" },
+      "dubai creek": { title: "خور دبي", desc: "الممر المائي التاريخي في دبي.", price: "1 درهم (عبرة)", time: "مفتوح" },
+      "al fahidi historical district": { title: "حي الفهيدي التاريخي", desc: "حي تراثي يعكس العمارة التقليدية.", price: "مجاني", time: "مفتوح" },
+      "dubai frame": { title: "برواز دبي", desc: "إطار معماري يطل على دبي القديمة والحديثة.", price: "50 درهم", time: "9:00 ص - 9:00 م" },
+      "museum of the future": { title: "متحف المستقبل", desc: "أجمل مبنى في العالم يعرض رؤى المستقبل.", price: "149 درهم", time: "10:00 ص - 7:30 م" },
+      "global village": { title: "القرية العالمية", desc: "وجهة ثقافية وترفيهية موسمية.", price: "25 درهم", time: "4:00 م - 12:00 ص" },
+      "dubai miracle garden": { title: "حديقة دبي المعجزة", desc: "أكبر حديقة زهور طبيعية في العالم.", price: "95 درهم", time: "9:00 ص - 9:00 م" },
+      "dubai safari park": { title: "دبي سفاري بارك", desc: "حديقة حيوانات برية وتجربة سفاري.", price: "50 درهم", time: "9:00 ص - 5:00 م" },
+      "img worlds of adventure": { title: "آي إم جي", desc: "أكبر وجهة ترفيهية داخلية.", price: "345 درهم", time: "12:00 م - 10:00 م" },
+      "ski dubai": { title: "سكي دبي", desc: "منتجع تزلج داخلي في مول الإمارات.", price: "220 درهم", time: "10:00 ص - 11:00 م" },
+      "mall of the emirates": { title: "مول الإمارات", desc: "مركز تسوق يضم سكي دبي.", price: "مجاني", time: "10:00 ص - 12:00 ص" },
+      "deira gold souk": { title: "سوق الذهب ديرة", desc: "سوق تقليدي شهير للمجوهرات.", price: "مجاني", time: "9:30 ص - 9:30 م" },
+      "spice souk": { title: "سوق التوابل", desc: "سوق تقليدي للبهارات والأعشاب.", price: "مجاني", time: "9:00 ص - 9:00 م" },
+      "jumeirah mosque": { title: "مسجد جميرا", desc: "مسجد جميل مفتوح لغير المسلمين للجولات.", price: "35 درهم", time: "10:00 ص - 2:00 م" },
+      "kite beach": { title: "كايت بيتش", desc: "شاطئ حيوي للرياضات المائية.", price: "مجاني", time: "مفتوح" },
+      "la mer": { title: "لا مير", desc: "وجهة شاطئية عصرية.", price: "مجاني", time: "مفتوح" },
+      "city walk": { title: "سيتي ووك", desc: "وجهة عصرية للتسوق والتنزه.", price: "مجاني", time: "مفتوح" },
+      "bluewaters island": { title: "جزيرة بلوواترز", desc: "جزيرة تضم عين دبي ومتاجر.", price: "مجاني", time: "مفتوح" },
+      "madinat jumeirah": { title: "مدينة جميرا", desc: "منتجع مستوحى من القلاع العربية القديمة.", price: "مجاني", time: "مفتوح" },
+      "dubai opera": { title: "دبي أوبرا", desc: "مركز للفنون والمسرح.", price: "متفاوت", time: "حسب العرض" },
+      "al seef": { title: "السيف", desc: "منطقة تراثية وعصرية على الخور.", price: "مجاني", time: "مفتوح" },
+      "ras al khor wildlife sanctuary": { title: "محمية رأس الخور", desc: "محمية لطيور الفلامنجو.", price: "مجاني", time: "7:30 ص - 5:30 م" },
+      "dubai autodrome": { title: "دبي أوتودروم", desc: "حلبة سباق سيارات وكارتينج.", price: "متفاوت", time: "9:00 ص - 10:00 م" },
+      "dubai festival city": { title: "دبي فستيفال سيتي", desc: "مركز تسوق ووجهة ترفيهية.", price: "مجاني", time: "10:00 ص - 12:00 ص" },
+      "the pointe": { title: "ذا بوينت", desc: "وجهة بحرية في نخلة جميرا.", price: "مجاني", time: "مفتوح" },
+      "al qudra lakes": { title: "بحيرات القدرة", desc: "بحيرات صناعية في الصحراء.", price: "مجاني", time: "مفتوح" },
+      "dubai design district (d3)": { title: "حي دبي للتصميم", desc: "مركز للإبداع والتصميم.", price: "مجاني", time: "مفتوح" },
+      "al mamzar beach park": { title: "حديقة الممزر", desc: "حديقة شاطئية كبيرة.", price: "5 دراهم", time: "8:00 ص - 10:00 م" },
+      "zabeel park": { title: "حديقة زعبيل", desc: "حديقة كبيرة تضم برواز دبي.", price: "5 دراهم", time: "8:00 ص - 10:00 م" },
+      "dubai parks and resorts": { title: "دبي باركس آند ريزورتس", desc: "وجهة تضم عدة مدن ترفيهية.", price: "295 درهم", time: "10:00 ص - 11:00 م" },
+      "motiongate": { title: "موشنجيت", desc: "مدينة ترفيهية مستوحاة من هوليوود.", price: "295 درهم", time: "11:00 ص - 8:00 م" },
+      "legoland dubai": { title: "ليجولاند دبي", desc: "مدينة ترفيهية للأطفال وعائلاتهم.", price: "295 درهم", time: "10:00 ص - 6:00 م" },
+      "legoland water park": { title: "ليجولاند ووتر بارك", desc: "حديقة مائية مخصصة للأطفال.", price: "295 درهم", time: "10:00 ص - 6:00 م" },
+      "aquaventure waterpark": { title: "أكوافنتشر", desc: "أكبر حديقة مائية في العالم.", price: "345 درهم", time: "9:45 ص - 6:30 م" },
+      "wild wadi": { title: "وايلد وادي", desc: "حديقة مائية أمام برج العرب.", price: "295 درهم", time: "10:00 ص - 6:00 م" },
+      "dubai butterfly garden": { title: "حديقة الفراشات", desc: "حديقة مغطاة تضم آلاف الفراشات.", price: "55 درهم", time: "9:00 ص - 6:00 م" },
+      "jebel ali port": { title: "ميناء جبل علي", desc: "أكبر ميناء من صنع الإنسان.", price: "غير متاح", time: "مغلق" },
+      "dubai silicon oasis": { title: "واحة دبي للسيليكون", desc: "منطقة تكنولوجية وسكنية.", price: "مجاني", time: "مفتوح" },
+      "emirates towers": { title: "أبراج الإمارات", desc: "رمز معماري ومركز مالي.", price: "مجاني", time: "مفتوح" },
+      "the view at the palm": { title: "ذا فيو نخلة جميرا", desc: "منصة مشاهدة بانورامية.", price: "100 درهم", time: "9:00 ص - 10:00 م" },
+      "dubai hills mall": { title: "دبي هيلز مول", desc: "مركز تسوق يضم أفعوانية داخلية.", price: "مجاني", time: "10:00 ص - 12:00 ص" },
+      "palm west beach": { title: "بالم ويست بيتش", desc: "ممشى شاطئي ومطاعم.", price: "مجاني", time: "مفتوح" },
+      "sky views dubai": { title: "سكاي فيوز دبي", desc: "تجربة المشي على الزجاج والتزحلق.", price: "85 درهم", time: "10:00 ص - 10:00 م" },
+      // Sharjah
+
+
+      "sharjah museum of islamic civilization": { title: "متحف الشارقة للحضارة الإسلامية", desc: "متحف يعرض التاريخ الإسلامي.", price: "10 دراهم", time: "8:00 ص - 8:00 م" },
+      "al noor mosque": { title: "مسجد النور", desc: "مسجد بتصميم عثماني جميل.", price: "مجاني", time: "مفتوح" },
+      "al qasba": { title: "القصباء", desc: "وجهة ترفيهية وقناة مائية.", price: "مجاني", time: "مفتوح" },
+      "sharjah aquarium": { title: "مربى الشارقة للأحياء المائية", desc: "عالم البحار المحلي.", price: "25 درهم", time: "8:00 ص - 8:00 م" },
+      "al majaz waterfront": { title: "واجهة المجاز المائية", desc: "حديقة ونافورة راقصة.", price: "مجاني", time: "مفتوح" },
+      "sharjah art museum": { title: "متحف الشارقة للفنون", desc: "أكبر متحف للفنون في المنطقة.", price: "مجاني", time: "8:00 ص - 8:00 م" },
+      "al noor island": { title: "جزيرة النور", desc: "جزيرة تضم بيت الفراشات ومنحوتات.", price: "35 درهم", time: "9:00 ص - 11:00 م" },
+      "mleiha archaeological centre": { title: "مركز مليحة للآثار", desc: "موقع أثري وتاريخي.", price: "25 درهم", time: "9:00 ص - 7:00 م" },
+      "sharjah desert park": { title: "منتزه الشارقة الصحراوي", desc: "يضم متحف التاريخ الطبيعي.", price: "15 درهم", time: "9:00 ص - 5:30 م" },
+      "arabian wildlife center": { title: "مركز حيوانات شبه الجزيرة العربية", desc: "حديقة حيوانات داخلية.", price: "15 درهم", time: "9:00 ص - 5:30 م" },
+      "al hisn fort": { title: "حصن الشارقة", desc: "حصن تاريخي ومتحف.", price: "10 دراهم", time: "8:00 ص - 8:00 م" },
+      "kalba mangrove reserve": { title: "محمية القرم بكلباء", desc: "محمية طبيعية لأشجار القرم.", price: "مجاني", time: "مفتوح" },
+      "khor fakkan beach": { title: "شاطئ خورفكان", desc: "شاطئ جميل على الساحل الشرقي.", price: "مجاني", time: "مفتوح" },
+      "khor fakkan amphitheatre": { title: "مدرج خورفكان", desc: "تحفة معمارية رومانية الطراز.", price: "مجاني", time: "مفتوح" },
+      "al montazah parks": { title: "منتزه المنتزه", desc: "حديقة مائية وترفيهية.", price: "متفاوت", time: "10:00 ص - 10:00 م" },
+      "rain room sharjah": { title: "الغرفة الماطرة", desc: "تجربة فنية للمشي تحت المطر دون البلل.", price: "25 درهم", time: "9:00 ص - 9:00 م" },
+      "heart of sharjah": { title: "قلب الشارقة", desc: "منطقة تراثية تم ترميمها.", price: "مجاني", time: "مفتوح" },
+      "university city sharjah": { title: "المدينة الجامعية", desc: "مجمع جامعي بمعمار إسلامي.", price: "مجاني", time: "مفتوح" },
+      "sharjah corniche": { title: "كورنيش الشارقة", desc: "ممشى بحري.", price: "مجاني", time: "مفتوح" },
+      "al khan beach": { title: "شاطئ الخان", desc: "شاطئ شعبي في الشارقة.", price: "مجاني", time: "مفتوح" },
+      // Ajman
+
+
+      "ajman museum": { title: "متحف عجمان", desc: "حصن تاريخي يعرض تراث الإمارة.", price: "5 دراهم", time: "8:00 ص - 8:00 م" },
+      "ajman corniche": { title: "كورنيش عجمان", desc: "واجهة بحرية جميلة.", price: "مجاني", time: "مفتوح" },
+      "al zorah nature reserve": { title: "محمية الزوراء", desc: "محمية طبيعية وطيور.", price: "مجاني", time: "مفتوح" },
+      "ajman beach": { title: "شاطئ عجمان", desc: "شاطئ رملي هادئ.", price: "مجاني", time: "مفتوح" },
+      "ajman marina": { title: "مارينا عجمان", desc: "مرسى وممشى.", price: "مجاني", time: "مفتوح" },
+      "city centre ajman": { title: "سيتي سنتر عجمان", desc: "مركز تسوق رئيسي.", price: "مجاني", time: "10:00 ص - 12:00 ص" },
+      "ajman dhow yard": { title: "ساحة بناء السفن", desc: "موقع لصناعة السفن التقليدية.", price: "مجاني", time: "8:00 ص - 6:00 م" },
+      "masfout": { title: "مصفوت", desc: "منطقة جبلية وزراعية.", price: "مجاني", time: "مفتوح" },
+      "al zorah golf club": { title: "نادي الزوراء للجولف", desc: "ملعب جولف عالمي.", price: "متفاوت", time: "6:00 ص - 7:00 م" },
+      "sheikh zayed ajman mosque": { title: "مسجد الشيخ زايد عجمان", desc: "معلم ديني بارز.", price: "مجاني", time: "مفتوح" },
+      // Ras Al Khaimah
+
+
+      "jebel jais": { title: "جبل جيس", desc: "أعلى قمة في الإمارات.", price: "مجاني", time: "مفتوح" },
+      "jais flight zipline": { title: "زيب لاين جبل جيس", desc: "أطول مسار انزلاقي في العالم.", price: "350 درهم", time: "9:00 ص - 5:00 م" },
+      "al hamra village": { title: "قرية الحمراء", desc: "مجمع سكني وسياحي.", price: "مجاني", time: "مفتوح" },
+      "al hamra mall": { title: "الحمراء مول", desc: "مركز تسوق.", price: "مجاني", time: "10:00 ص - 10:00 م" },
+      "dhayah fort": { title: "قلعة ضاية", desc: "قلعة تاريخية على تلة.", price: "مجاني", time: "8:00 ص - 6:00 م" },
+      "national museum of ras al khaimah": { title: "متحف رأس الخيمة الوطني", desc: "متحف في حصن قديم.", price: "5 دراهم", time: "8:00 ص - 6:00 م" },
+      "al marjan island": { title: "جزيرة المرجان", desc: "جزيرة اصطناعية سياحية.", price: "مجاني", time: "مفتوح" },
+      "saqr park": { title: "حديقة صقر", desc: "أكبر حديقة عامة في رأس الخيمة.", price: "مجاني", time: "8:00 ص - 11:00 م" },
+      "wadi shawka": { title: "وادي شوكة", desc: "وجهة للمشي لمسافات طويلة.", price: "مجاني", time: "مفتوح" },
+      "khatt hot springs": { title: "ينابيع خت", desc: "ينابيع مياه حارة كبريتية.", price: "20 درهم", time: "7:00 ص - 9:00 م" },
+      "rak corniche": { title: "كورنيش القواسم", desc: "ممشى بحري ومطاعم.", price: "مجاني", time: "مفتوح" },
+      "jazirat al hamra": { title: "الجزيرة الحمراء", desc: "قرية تراثية مهجورة (قرية الأشباح).", price: "مجاني", time: "مفتوح" },
+      "suwaidi pearls farm": { title: "مزرعة لآلئ السويدي", desc: "مزرعة لؤلؤ وتجربة تراثية.", price: "150 درهم", time: "10:00 ص - 5:00 م" },
+      "flamingo beach": { title: "شاطئ فلامنجو", desc: "شاطئ شهير بتمثالي فلامنجو.", price: "مجاني", time: "مفتوح" },
+      "bear grylls explorers camp": { title: "مخيم بير جريلز", desc: "مخيم للمغامرات والبقاء.", price: "متفاوت", time: "مفتوح" },
+      // Fujairah
+
+
+      "fujairah fort": { title: "قلعة الفجيرة", desc: "واحدة من أقدم القلاع في الدولة.", price: "مجاني", time: "8:00 ص - 5:00 م" },
+       "al bidyah mosque": { title: "مسجد البدية", desc: "أقدم مسجد قائم في الإمارات.", price: "مجاني", time: "مفتوح" },
+      "snoopy island": { title: "جزيرة سنوبي", desc: "وجهة للغوص والسنوركلينج.", price: "مجاني", time: "مفتوح" },
+      "fujairah corniche": { title: "كورنيش الفجيرة", desc: "واجهة بحرية.", price: "مجاني", time: "مفتوح" },
+      "wadi wurayah national park": { title: "محمية وادي الوريعة", desc: "محمية طبيعية وشلالات.", price: "مغلق (تصريح)", time: "مغلق" },
+      "dibba al fujairah": { title: "دبا الفجيرة", desc: "مدينة ساحلية وتاريخية.", price: "مجاني", time: "مفتوح" },
+      "fujairah museum": { title: "متحف الفجيرة", desc: "يعرض آثار وتراث المنطقة.", price: "5 دراهم", time: "8:00 ص - 6:30 م" },
+      "ain al madhab gardens": { title: "حدائق عين مضب", desc: "حديقة وينابيع مياه كبريتية.", price: "5 دراهم", time: "10:00 ص - 10:00 م" },
+      "sheikh zayed mosque fujairah": { title: "مسجد الشيخ زايد الفجيرة", desc: "ثاني أكبر مسجد في الدولة.", price: "مجاني", time: "مفتوح" },
+      "umbrella beach": { title: "شاطئ المظلات", desc: "شاطئ عائلي حديث.", price: "مجاني", time: "مفتوح" },
+      "fujairah mall": { title: "الفجيرة مول", desc: "مركز تسوق.", price: "مجاني", time: "10:00 ص - 11:00 م" },
+      "madhab sulpheric spring": { title: "عين مضب الكبريتية", desc: "مياه علاجية.", price: "5 دراهم", time: "مفتوح" },
+      "qidfa beach": { title: "شاطئ قدفع", desc: "شاطئ هادئ.", price: "مجاني", time: "مفتوح" },
+      "al aqah beach": { title: "شاطئ العقة", desc: "منطقة منتجعات وشواطئ.", price: "مجاني", time: "مفتوح" },
+      "sandy beach": { title: "ساندي بيتش", desc: "منتجع وشاطئ للغوص.", price: "متفاوت", time: "مفتوح" },
+      // Umm Al Quwain
+
+      
+      "umm al quwain fort": { title: "حصن أم القيوين", desc: "متحف وحصن تاريخي.", price: "4 دراهم", time: "8:00 ص - 2:00 م" },
+      "dreamland aqua park": { title: "دريم لاند أكوا بارك", desc: "حديقة ألعاب مائية كلاسيكية.", price: "160 درهم", time: "10:00 ص - 6:00 م" },
+      "uaq mangrove beach": { title: "شاطئ القرم", desc: "شاطئ يطل على أشجار القرم.", price: "20 درهم", time: "مفتوح" },
+      "seneyah island": { title: "جزيرة السينية", desc: "محمية طبيعية للطيور والغزلان.", price: "مجاني", time: "مفتوح" },
+      "al sinniyah island": { title: "جزيرة السينية", desc: "جزيرة طبيعية.", price: "مجاني", time: "مفتوح" },
+      "uaq corniche": { title: "كورنيش أم القيوين", desc: "ممشى هادئ.", price: "مجاني", time: "مفتوح" },
+      "kite beach center uaq": { title: "مركز كايت بيتش", desc: "مركز للرياضات المائية والمطاعم.", price: "متفاوت", time: "7:00 ص - 10:00 م" },
+      "marine research center uaq": { title: "مركز أبحاث الأحياء البحرية", desc: "مركز علمي.", price: "غير متاح", time: "غير متاح" },
+      "old harbor uaq": { title: "الميناء القديم", desc: "منطقة تراثية.", price: "مجاني", time: "مفتوح" },
+      "falaj al mualla": { title: "فلج المعلا", desc: "واحة داخلية وتاريخية.", price: "مجاني", time: "مفتوح" },
+      // أبوظبي
+"جامع الشيخ زايد الكبير": { 
+  title: "جامع الشيخ زايد الكبير", 
+  desc: "تحفة معمارية إسلامية وأحد أكبر المساجد في العالم.", 
+  price: "مجاني", 
+  time: "9:00 ص - 10:00 م",
+  lat: 24.4128,
+  lon: 54.4750
+},
+
+"متحف اللوفر أبوظبي": { 
+  title: "متحف اللوفر أبوظبي", 
+  desc: "متحف فني وحضاري عالمي في جزيرة السعديات.", 
+  price: "63 درهم", 
+  time: "10:00 ص - 6:30 م",
+  lat: 24.5338,
+  lon: 54.3986
+},
+
+"قصر الوطن": { 
+  title: "قصر الوطن", 
+  desc: "قصر رئاسي ثقافي يبرز التراث المعماري العربي.", 
+  price: "60 درهم", 
+  time: "11:00 ص - 6:00 م",
+  lat: 24.4618,
+  lon: 54.3168
+},
+
+"قصر الإمارات": { 
+  title: "قصر الإمارات", 
+  desc: "فندق فاخر ومعلم سياحي بارز في أبوظبي.", 
+  price: "مجاني (للزوار)", 
+  time: "مفتوح 24 ساعة",
+  lat: 24.4616,
+  lon: 54.3173
+},
+
+"جزيرة ياس": { 
+  title: "جزيرة ياس", 
+  desc: "وجهة ترفيهية متكاملة تضم مدن ألعاب وحلبة سباق.", 
+  price: "متفاوت", 
+  time: "مفتوح",
+  lat: 24.4937,
+  lon: 54.6063
+},
+
+"عالم فيراري": { 
+  title: "عالم فيراري", 
+  desc: "أول مدينة ترفيهية تحمل علامة فيراري في العالم.", 
+  price: "325 درهم", 
+  time: "11:00 ص - 8:00 م",
+  lat: 24.4836,
+  lon: 54.6070
+},
+
+"عالم وارنر براذرز": { 
+  title: "عالم وارنر براذرز", 
+  desc: "مدينة ترفيهية مغلقة تضم شخصيات وارنر براذرز.", 
+  price: "325 درهم", 
+  time: "11:00 ص - 8:00 م",
+  lat: 24.4911,
+  lon: 54.5969
+},
+
+"ياس ووتروورلد": { 
+  title: "ياس ووتروورلد", 
+  desc: "حديقة ألعاب مائية مستوحاة من التراث الإماراتي.", 
+  price: "295 درهم", 
+  time: "10:00 ص - 6:00 م",
+  lat: 24.4882,
+  lon: 54.5963
+},
+
+"حلبة مرسى ياس": { 
+  title: "حلبة مرسى ياس", 
+  desc: "موطن سباق جائزة الاتحاد للطيران الكبرى للفورمولا 1.", 
+  price: "متفاوت", 
+  time: "9:00 ص - 11:00 م",
+  lat: 24.4697,
+  lon: 54.6053
+},
+
+"جزيرة السعديات": { 
+  title: "جزيرة السعديات", 
+  desc: "الوجهة الثقافية الرائدة في أبوظبي.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.5363,
+  lon: 54.4368
+},
+
+"شاطئ الكورنيش": { 
+  title: "شاطئ الكورنيش", 
+  desc: "شاطئ خلاب يمتد على طول كورنيش أبوظبي.", 
+  price: "10 دراهم", 
+  time: "8:00 ص - 8:00 م",
+  lat: 24.4716,
+  lon: 54.3386
+},
+
+"منتزه القرم الوطني": { 
+  title: "منتزه القرم الوطني", 
+  desc: "غابات القرم الطبيعية ومحمية بيئية.", 
+  price: "مجاني", 
+  time: "10:00 ص - 12:00 ص",
+  lat: 24.4539,
+  lon: 54.4236
+},
+
+"واحة العين": { 
+  title: "واحة العين", 
+  desc: "أول موقع إماراتي مدرج في قائمة اليونسكو للتراث العالمي.", 
+  price: "مجاني", 
+  time: "9:00 ص - 5:00 م",
+  lat: 24.2191,
+  lon: 55.7630
+},
+
+"جبل حفيت": { 
+  title: "جبل حفيت", 
+  desc: "أعلى قمة في أبوظبي توفر إطلالات بانورامية.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.0588,
+  lon: 55.7760
+},
+
+"قلعة الجاهلي": { 
+  title: "قلعة الجاهلي", 
+  desc: "حصن تاريخي ورمز للقوة في العين.", 
+  price: "مجاني", 
+  time: "9:00 ص - 5:00 م",
+  lat: 24.2162,
+  lon: 55.7519
+},
+
+"قصر الحصن": { 
+  title: "قصر الحصن", 
+  desc: "أقدم مبنى حجري في أبوظبي.", 
+  price: "30 درهم", 
+  time: "9:00 ص - 8:00 م",
+  lat: 24.4828,
+  lon: 54.3547
+},
+
+"كثبان الوثبة الأحفورية": { 
+  title: "كثبان الوثبة الأحفورية", 
+  desc: "تكوينات رملية صخرية فريدة.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.1728,
+  lon: 54.5728
+},
+
+"محمية الوثبة للأراضي الرطبة": { 
+  title: "محمية الوثبة للأراضي الرطبة", 
+  desc: "موطن لطيور الفلامنجو والحياة البرية.", 
+  price: "مجاني", 
+  time: "8:00 ص - 5:30 م",
+  lat: 24.2583,
+  lon: 54.6083
+},
+
+"جزيرة صير بني ياس": { 
+  title: "جزيرة صير بني ياس", 
+  desc: "محمية طبيعية للحياة البرية.", 
+  price: "متفاوت", 
+  time: "مفتوح",
+  lat: 24.3222,
+  lon: 52.6050
+},
+
+"جزيرة دلما": { 
+  title: "جزيرة دلما", 
+  desc: "جزيرة تاريخية تشتهر بصيد اللؤلؤ.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.5000,
+  lon: 52.3167
+},
+
+"مارينا مول أبوظبي": { 
+  title: "مارينا مول أبوظبي", 
+  desc: "مركز تسوق وترفيه بارز.", 
+  price: "مجاني", 
+  time: "10:00 ص - 10:00 م",
+  lat: 24.4756,
+  lon: 54.3222
+},
+
+"مستشفى أبوظبي للصقور": { 
+  title: "مستشفى أبوظبي للصقور", 
+  desc: "أكبر مستشفى للصقور في العالم.", 
+  price: "متفاوت", 
+  time: "8:00 ص - 2:00 م",
+  lat: 24.4083,
+  lon: 54.6822
+},
+
+"كابيتال جيت": { 
+  title: "كابيتال جيت", 
+  desc: "البرج المائل الشهير في أبوظبي.", 
+  price: "غير متاح", 
+  time: "مكاتب",
+  lat: 24.4189,
+  lon: 54.4350
+},
+
+"قصر البطين": { 
+  title: "قصر البطين", 
+  desc: "أحد القصور الرئاسية.", 
+  price: "غير متاح", 
+  time: "غير متاح",
+  lat: 24.4469,
+  lon: 54.3833
+},
+
+"القرية التراثية": { 
+  title: "القرية التراثية", 
+  desc: "قرية تقليدية تعرض نمط الحياة القديم.", 
+  price: "مجاني", 
+  time: "9:00 ص - 4:00 م",
+  lat: 24.4783,
+  lon: 54.3233
+},
+
+"جزيرة الريم": { 
+  title: "جزيرة الريم", 
+  desc: "منطقة سكنية وتجارية حديثة.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.4939,
+  lon: 54.4069
+},
+
+"جزيرة الحديريات": { 
+  title: "جزيرة الحديريات", 
+  desc: "وجهة للرياضة والترفيه والشواطئ.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.4222,
+  lon: 54.3611
+},
+
+"مدينة مصدر": { 
+  title: "مدينة مصدر", 
+  desc: "مدينة مستدامة تعتمد على الطاقة النظيفة.", 
+  price: "مجاني", 
+  time: "مفتوح",
+  lat: 24.4267,
+  lon: 54.6153
+},
+
+"متحف زايد الوطني": { 
+  title: "متحف زايد الوطني", 
+  desc: "متحف يروي قصة الشيخ زايد وتاريخ الإمارات.", 
+  price: "قريباً", 
+  time: "قريباً",
+  lat: 24.5333,
+  lon: 54.4056
+},
+
+"حديقة أم الإمارات": { 
+  title: "حديقة أم الإمارات", 
+  desc: "حديقة عائلية كبيرة ووجهة مجتمعية.", 
+  price: "10 دراهم", 
+  time: "8:00 ص - 12:00 ص",
+  lat: 24.4519,
+  lon: 54.3792
+        },
+// دبي
+"برج خليفة": {
+  title: "برج خليفة",
+  desc: "أطول مبنى في العالم.",
+  price: "169 درهم",
+  time: "8:00 ص - 11:00 م",
+  lat: 25.1972,
+  lon: 55.2744
+},
+
+"دبي مول": {
+  title: "دبي مول",
+  desc: "أكبر مركز تسوق في العالم.",
+  price: "مجاني",
+  time: "10:00 ص - 12:00 ص",
+  lat: 25.1988,
+  lon: 55.2796
+},
+
+"نخلة جميرا": {
+  title: "نخلة جميرا",
+  desc: "جزيرة اصطناعية على شكل نخلة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1124,
+  lon: 55.1390
+},
+
+"برج العرب": {
+  title: "برج العرب",
+  desc: "فندق 7 نجوم وأيقونة دبي.",
+  price: "متفاوت",
+  time: "مفتوح",
+  lat: 25.1412,
+  lon: 55.1853
+},
+
+"دبي مارينا": {
+  title: "دبي مارينا",
+  desc: "منطقة سكنية وترفيهية راقية على القناة المائية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.0805,
+  lon: 55.1403
+},
+
+"ممشى جي بي آر": {
+  title: "ممشى جي بي آر",
+  desc: "ممشى سياحي مليء بالمطاعم والمتاجر.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.0777,
+  lon: 55.1303
+},
+
+"أتلانتس النخلة": {
+  title: "أتلانتس النخلة",
+  desc: "منتجع فاخر يضم حديقة مائية.",
+  price: "متفاوت",
+  time: "مفتوح",
+  lat: 25.1304,
+  lon: 55.1171
+},
+
+"عين دبي": {
+  title: "عين دبي",
+  desc: "أكبر عجلة ترفيهية في العالم.",
+  price: "130 درهم",
+  time: "مغلق مؤقتاً",
+  lat: 25.0796,
+  lon: 55.1225
+},
+
+"خور دبي": {
+  title: "خور دبي",
+  desc: "الممر المائي التاريخي في دبي.",
+  price: "1 درهم (عبرة)",
+  time: "مفتوح",
+  lat: 25.2600,
+  lon: 55.3000
+},
+
+"حي الفهيدي التاريخي": {
+  title: "حي الفهيدي التاريخي",
+  desc: "حي تراثي يعكس العمارة التقليدية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.2633,
+  lon: 55.2972
+},
+
+"برواز دبي": {
+  title: "برواز دبي",
+  desc: "إطار معماري يطل على دبي القديمة والحديثة.",
+  price: "50 درهم",
+  time: "9:00 ص - 9:00 م",
+  lat: 25.2354,
+  lon: 55.3003
+},
+
+"متحف المستقبل": {
+  title: "متحف المستقبل",
+  desc: "أجمل مبنى في العالم يعرض رؤى المستقبل.",
+  price: "149 درهم",
+  time: "10:00 ص - 7:30 م",
+  lat: 25.2192,
+  lon: 55.2819
+},
+
+"القرية العالمية": {
+  title: "القرية العالمية",
+  desc: "وجهة ثقافية وترفيهية موسمية.",
+  price: "25 درهم",
+  time: "4:00 م - 12:00 ص",
+  lat: 25.0677,
+  lon: 55.3003
+},
+
+"حديقة دبي المعجزة": {
+  title: "حديقة دبي المعجزة",
+  desc: "أكبر حديقة زهور طبيعية في العالم.",
+  price: "95 درهم",
+  time: "9:00 ص - 9:00 م",
+  lat: 25.0599,
+  lon: 55.2446
+},
+
+"دبي سفاري بارك": {
+  title: "دبي سفاري بارك",
+  desc: "حديقة حيوانات برية وتجربة سفاري.",
+  price: "50 درهم",
+  time: "9:00 ص - 5:00 م",
+  lat: 25.1869,
+  lon: 55.4519
+},
+
+"آي إم جي عالم من المغامرات": {
+  title: "آي إم جي عالم من المغامرات",
+  desc: "أكبر وجهة ترفيهية داخلية.",
+  price: "345 درهم",
+  time: "12:00 م - 10:00 م",
+  lat: 25.0816,
+  lon: 55.3188
+},
+
+"سكي دبي": {
+  title: "سكي دبي",
+  desc: "منتجع تزلج داخلي في مول الإمارات.",
+  price: "220 درهم",
+  time: "10:00 ص - 11:00 م",
+  lat: 25.1171,
+  lon: 55.1998
+},
+
+"مول الإمارات": {
+  title: "مول الإمارات",
+  desc: "مركز تسوق يضم سكي دبي.",
+  price: "مجاني",
+  time: "10:00 ص - 12:00 ص",
+  lat: 25.1181,
+  lon: 55.2006
+},
+
+"سوق الذهب ديرة": {
+  title: "سوق الذهب ديرة",
+  desc: "سوق تقليدي شهير للمجوهرات.",
+  price: "مجاني",
+  time: "9:30 ص - 9:30 م",
+  lat: 25.2707,
+  lon: 55.2963
+},
+
+"سوق التوابل": {
+  title: "سوق التوابل",
+  desc: "سوق تقليدي للبهارات والأعشاب.",
+  price: "مجاني",
+  time: "9:00 ص - 9:00 م",
+  lat: 25.2670,
+  lon: 55.2950
+},
+
+"مسجد جميرا": {
+  title: "مسجد جميرا",
+  desc: "مسجد جميل مفتوح لغير المسلمين للجولات.",
+  price: "35 درهم",
+  time: "10:00 ص - 2:00 م",
+  lat: 25.2336,
+  lon: 55.2655
+},
+
+"كايت بيتش": {
+  title: "كايت بيتش",
+  desc: "شاطئ حيوي للرياضات المائية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1650,
+  lon: 55.2084
+},
+
+"لا مير": {
+  title: "لا مير",
+  desc: "وجهة شاطئية عصرية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.2266,
+  lon: 55.2635
+},
+
+"سيتي ووك": {
+  title: "سيتي ووك",
+  desc: "وجهة عصرية للتسوق والتنزه.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.2086,
+  lon: 55.2625
+},
+
+"جزيرة بلوواترز": {
+  title: "جزيرة بلوواترز",
+  desc: "جزيرة تضم عين دبي ومتاجر.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.0786,
+  lon: 55.1222
+},
+
+"مدينة جميرا": {
+  title: "مدينة جميرا",
+  desc: "منتجع مستوحى من القلاع العربية القديمة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1332,
+  lon: 55.1833
+},
+
+"دبي أوبرا": {
+  title: "دبي أوبرا",
+  desc: "مركز للفنون والمسرح.",
+  price: "متفاوت",
+  time: "حسب العرض",
+  lat: 25.1955,
+  lon: 55.2744
+},
+
+"السيف": {
+  title: "السيف",
+  desc: "منطقة تراثية وعصرية على الخور.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.2617,
+  lon: 55.3008
+},
+
+"محمية رأس الخور": {
+  title: "محمية رأس الخور",
+  desc: "محمية لطيور الفلامنجو.",
+  price: "مجاني",
+  time: "7:30 ص - 5:30 م",
+  lat: 25.1919,
+  lon: 55.3219
+},
+
+"دبي أوتودروم": {
+  title: "دبي أوتودروم",
+  desc: "حلبة سباق سيارات وكارتينج.",
+  price: "متفاوت",
+  time: "9:00 ص - 10:00 م",
+  lat: 25.0483,
+  lon: 55.2383
+},
+
+"دبي فستيفال سيتي": {
+  title: "دبي فستيفال سيتي",
+  desc: "مركز تسوق ووجهة ترفيهية.",
+  price: "مجاني",
+  time: "10:00 ص - 12:00 ص",
+  lat: 25.2214,
+  lon: 55.3519
+},
+
+"ذا بوينت": {
+  title: "ذا بوينت",
+  desc: "وجهة بحرية في نخلة جميرا.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1264,
+  lon: 55.1178
+},
+
+"بحيرات القدرة": {
+  title: "بحيرات القدرة",
+  desc: "بحيرات صناعية في الصحراء.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 24.8358,
+  lon: 55.3489
+},
+
+"حي دبي للتصميم": {
+  title: "حي دبي للتصميم",
+  desc: "مركز للإبداع والتصميم.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1872,
+  lon: 55.2989
+},
+
+"حديقة الممزر": {
+  title: "حديقة الممزر",
+  desc: "حديقة شاطئية كبيرة.",
+  price: "5 دراهم",
+  time: "8:00 ص - 10:00 م",
+  lat: 25.3222,
+  lon: 55.3486
+},
+
+"حديقة زعبيل": {
+  title: "حديقة زعبيل",
+  desc: "حديقة كبيرة تضم برواز دبي.",
+  price: "5 دراهم",
+  time: "8:00 ص - 10:00 م",
+  lat: 25.2350,
+  lon: 55.2983
+},
+
+"دبي باركس آند ريزورتس": {
+  title: "دبي باركس آند ريزورتس",
+  desc: "وجهة تضم عدة مدن ترفيهية.",
+  price: "295 درهم",
+  time: "10:00 ص - 11:00 م",
+  lat: 24.9186,
+  lon: 55.0078
+},
+
+"موشنجيت": {
+  title: "موشنجيت",
+  desc: "مدينة ترفيهية مستوحاة من هوليوود.",
+  price: "295 درهم",
+  time: "11:00 ص - 8:00 م",
+  lat: 24.9197,
+  lon: 55.0050
+},
+
+"ليجولاند دبي": {
+  title: "ليجولاند دبي",
+  desc: "مدينة ترفيهية للأطفال وعائلاتهم.",
+  price: "295 درهم",
+  time: "10:00 ص - 6:00 م",
+  lat: 24.9172,
+  lon: 55.0083
+},
+
+"ليجولاند ووتر بارك": {
+  title: "ليجولاند ووتر بارك",
+  desc: "حديقة مائية مخصصة للأطفال.",
+  price: "295 درهم",
+  time: "10:00 ص - 6:00 م",
+  lat: 24.9161,
+  lon: 55.0089
+},
+
+"أكوافنتشر": {
+  title: "أكوافنتشر",
+  desc: "أكبر حديقة مائية في العالم.",
+  price: "345 درهم",
+  time: "9:45 ص - 6:30 م",
+  lat: 25.1333,
+  lon: 55.1200
+},
+
+"وايلد وادي": {
+  title: "وايلد وادي",
+  desc: "حديقة مائية أمام برج العرب.",
+  price: "295 درهم",
+  time: "10:00 ص - 6:00 م",
+  lat: 25.1408,
+  lon: 55.1883
+},
+
+"حديقة الفراشات": {
+  title: "حديقة الفراشات",
+  desc: "حديقة مغطاة تضم آلاف الفراشات.",
+  price: "55 درهم",
+  time: "9:00 ص - 6:00 م",
+  lat: 25.0611,
+  lon: 55.2450
+},
+
+"ميناء جبل علي": {
+  title: "ميناء جبل علي",
+  desc: "أكبر ميناء من صنع الإنسان.",
+  price: "غير متاح",
+  time: "مغلق",
+  lat: 24.9975,
+  lon: 55.0622
+},
+
+"واحة دبي للسيليكون": {
+  title: "واحة دبي للسيليكون",
+  desc: "منطقة تكنولوجية وسكنية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1250,
+  lon: 55.3789
+},
+
+"أبراج الإمارات": {
+  title: "أبراج الإمارات",
+  desc: "رمز معماري ومركز مالي.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.2175,
+  lon: 55.2825
+},
+
+"ذا فيو نخلة جميرا": {
+  title: "ذا فيو نخلة جميرا",
+  desc: "منصة مشاهدة بانورامية.",
+  price: "100 درهم",
+  time: "9:00 ص - 10:00 م",
+  lat: 25.1144,
+  lon: 55.1397
+},
+
+"دبي هيلز مول": {
+  title: "دبي هيلز مول",
+  desc: "مركز تسوق يضم أفعوانية داخلية.",
+  price: "مجاني",
+  time: "10:00 ص - 12:00 ص",
+  lat: 25.1089,
+  lon: 55.2467
+},
+
+"بالم ويست بيتش": {
+  title: "بالم ويست بيتش",
+  desc: "ممشى شاطئي ومطاعم.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1106,
+  lon: 55.1350
+},
+
+"سكاي فيوز دبي": {
+  title: "سكاي فيوز دبي",
+  desc: "تجربة المشي على الزجاج والتزحلق.",
+  price: "85 درهم",
+  time: "10:00 ص - 10:00 م",
+  lat: 25.2003,
+  lon: 55.2736
+        },
+// الشارقة
+"متحف الشارقة للحضارة الإسلامية": {
+  title: "متحف الشارقة للحضارة الإسلامية",
+  desc: "متحف يعرض التاريخ الإسلامي.",
+  price: "10 دراهم",
+  time: "8:00 ص - 8:00 م",
+  lat: 25.3644,
+  lon: 55.3833
+},
+
+"مسجد النور": {
+  title: "مسجد النور",
+  desc: "مسجد بتصميم عثماني جميل.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3347,
+  lon: 55.3878
+},
+
+"القصباء": {
+  title: "القصباء",
+  desc: "وجهة ترفيهية وقناة مائية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3222,
+  lon: 55.3761
+},
+
+"مربى الشارقة للأحياء المائية": {
+  title: "مربى الشارقة للأحياء المائية",
+  desc: "عالم البحار المحلي.",
+  price: "25 درهم",
+  time: "8:00 ص - 8:00 م",
+  lat: 25.3275,
+  lon: 55.3619
+},
+
+"واجهة المجاز المائية": {
+  title: "واجهة المجاز المائية",
+  desc: "حديقة ونافورة راقصة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3314,
+  lon: 55.3911
+},
+
+"متحف الشارقة للفنون": {
+  title: "متحف الشارقة للفنون",
+  desc: "أكبر متحف للفنون في المنطقة.",
+  price: "مجاني",
+  time: "8:00 ص - 8:00 م",
+  lat: 25.3589,
+  lon: 55.3864
+},
+
+"جزيرة النور": {
+  title: "جزيرة النور",
+  desc: "جزيرة تضم بيت الفراشات ومنحوتات.",
+  price: "35 درهم",
+  time: "9:00 ص - 11:00 م",
+  lat: 25.3350,
+  lon: 55.3869
+},
+
+"مركز مليحة للآثار": {
+  title: "مركز مليحة للآثار",
+  desc: "موقع أثري وتاريخي.",
+  price: "25 درهم",
+  time: "9:00 ص - 7:00 م",
+  lat: 25.1267,
+  lon: 55.8578
+},
+
+"منتزه الشارقة الصحراوي": {
+  title: "منتزه الشارقة الصحراوي",
+  desc: "يضم متحف التاريخ الطبيعي.",
+  price: "15 درهم",
+  time: "9:00 ص - 5:30 م",
+  lat: 25.2833,
+  lon: 55.6958
+},
+
+"مركز حيوانات شبه الجزيرة العربية": {
+  title: "مركز حيوانات شبه الجزيرة العربية",
+  desc: "حديقة حيوانات داخلية.",
+  price: "15 درهم",
+  time: "9:00 ص - 5:30 م",
+  lat: 25.2833,
+  lon: 55.6958
+},
+
+"حصن الشارقة": {
+  title: "حصن الشارقة",
+  desc: "حصن تاريخي ومتحف.",
+  price: "10 دراهم",
+  time: "8:00 ص - 8:00 م",
+  lat: 25.3575,
+  lon: 55.3886
+},
+
+"محمية القرم بكلباء": {
+  title: "محمية القرم بكلباء",
+  desc: "محمية طبيعية لأشجار القرم.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.0167,
+  lon: 56.3667
+},
+
+"شاطئ خورفكان": {
+  title: "شاطئ خورفكان",
+  desc: "شاطئ جميل على الساحل الشرقي.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3667,
+  lon: 56.3500
+},
+
+"مدرج خورفكان": {
+  title: "مدرج خورفكان",
+  desc: "تحفة معمارية رومانية الطراز.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3700,
+  lon: 56.3533
+},
+
+"منتزه المنتزه": {
+  title: "منتزه المنتزه",
+  desc: "حديقة مائية وترفيهية.",
+  price: "متفاوت",
+  time: "10:00 ص - 10:00 م",
+  lat: 25.3433,
+  lon: 55.3783
+},
+
+"الغرفة الماطرة": {
+  title: "الغرفة الماطرة",
+  desc: "تجربة فنية للمشي تحت المطر دون البلل.",
+  price: "25 درهم",
+  time: "9:00 ص - 9:00 م",
+  lat: 25.3556,
+  lon: 55.3933
+},
+
+"قلب الشارقة": {
+  title: "قلب الشارقة",
+  desc: "منطقة تراثية تم ترميمها.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3567,
+  lon: 55.3883
+},
+
+"المدينة الجامعية": {
+  title: "المدينة الجامعية",
+  desc: "مجمع جامعي بمعمار إسلامي.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3083,
+  lon: 55.4750
+},
+
+"كورنيش الشارقة": {
+  title: "كورنيش الشارقة",
+  desc: "ممشى بحري.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3667,
+  lon: 55.3833
+},
+
+"شاطئ الخان": {
+  title: "شاطئ الخان",
+  desc: "شاطئ شعبي في الشارقة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3250,
+  lon: 55.3583
+        },
+// عجمان
+"متحف عجمان": {
+  title: "متحف عجمان",
+  desc: "حصن تاريخي يعرض تراث الإمارة.",
+  price: "5 دراهم",
+  time: "8:00 ص - 8:00 م",
+  lat: 25.4133,
+  lon: 55.4458
+},
+
+"كورنيش عجمان": {
+  title: "كورنيش عجمان",
+  desc: "واجهة بحرية جميلة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4167,
+  lon: 55.4333
+},
+
+"محمية الزوراء": {
+  title: "محمية الزوراء",
+  desc: "محمية طبيعية وموطن للطيور.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4333,
+  lon: 55.4667
+},
+
+"شاطئ عجمان": {
+  title: "شاطئ عجمان",
+  desc: "شاطئ رملي هادئ.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4167,
+  lon: 55.4333
+},
+
+"مارينا عجمان": {
+  title: "مارينا عجمان",
+  desc: "مرسى وممشى بحري.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4167,
+  lon: 55.4417
+},
+
+"سيتي سنتر عجمان": {
+  title: "سيتي سنتر عجمان",
+  desc: "مركز تسوق رئيسي.",
+  price: "مجاني",
+  time: "10:00 ص - 12:00 ص",
+  lat: 25.3994,
+  lon: 55.4797
+},
+
+"ساحة بناء السفن": {
+  title: "ساحة بناء السفن",
+  desc: "موقع لصناعة السفن التقليدية.",
+  price: "مجاني",
+  time: "8:00 ص - 6:00 م",
+  lat: 25.4167,
+  lon: 55.4500
+},
+
+"مصفوت": {
+  title: "مصفوت",
+  desc: "منطقة جبلية وزراعية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 24.8167,
+  lon: 56.1000
+},
+
+"نادي الزوراء للجولف": {
+  title: "نادي الزوراء للجولف",
+  desc: "ملعب جولف عالمي.",
+  price: "متفاوت",
+  time: "6:00 ص - 7:00 م",
+  lat: 25.4333,
+  lon: 55.4667
+},
+
+"مسجد الشيخ زايد عجمان": {
+  title: "مسجد الشيخ زايد عجمان",
+  desc: "معلم ديني بارز.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4050,
+  lon: 55.4950
+        },
+
+// رأس الخيمة
+"جبل جيس": {
+  title: "جبل جيس",
+  desc: "أعلى قمة في الإمارات.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.9533,
+  lon: 56.1603
+},
+
+"زيب لاين جبل جيس": {
+  title: "زيب لاين جبل جيس",
+  desc: "أطول مسار انزلاقي في العالم.",
+  price: "350 درهم",
+  time: "9:00 ص - 5:00 م",
+  lat: 25.9467,
+  lon: 56.1358
+},
+
+"قرية الحمراء": {
+  title: "قرية الحمراء",
+  desc: "مجمع سكني وسياحي.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.6961,
+  lon: 55.7864
+},
+
+"الحمراء مول": {
+  title: "الحمراء مول",
+  desc: "مركز تسوق.",
+  price: "مجاني",
+  time: "10:00 ص - 10:00 م",
+  lat: 25.6989,
+  lon: 55.7833
+},
+
+"قلعة ضاية": {
+  title: "قلعة ضاية",
+  desc: "قلعة تاريخية على تلة.",
+  price: "مجاني",
+  time: "8:00 ص - 6:00 م",
+  lat: 25.8833,
+  lon: 56.0603
+},
+
+"متحف رأس الخيمة الوطني": {
+  title: "متحف رأس الخيمة الوطني",
+  desc: "متحف يقع في حصن قديم.",
+  price: "5 دراهم",
+  time: "8:00 ص - 6:00 م",
+  lat: 25.7942,
+  lon: 55.9478
+},
+
+"جزيرة المرجان": {
+  title: "جزيرة المرجان",
+  desc: "جزيرة اصطناعية سياحية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.6722,
+  lon: 55.7417
+},
+
+"حديقة صقر": {
+  title: "حديقة صقر",
+  desc: "أكبر حديقة عامة في رأس الخيمة.",
+  price: "مجاني",
+  time: "8:00 ص - 11:00 م",
+  lat: 25.7333,
+  lon: 55.9667
+},
+
+"وادي شوكة": {
+  title: "وادي شوكة",
+  desc: "وجهة مثالية للمشي لمسافات طويلة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1064,
+  lon: 56.0286
+},
+
+"ينابيع خت": {
+  title: "ينابيع خت",
+  desc: "ينابيع مياه حارة كبريتية.",
+  price: "20 درهم",
+  time: "7:00 ص - 9:00 م",
+  lat: 25.6167,
+  lon: 56.0000
+},
+
+"كورنيش القواسم": {
+  title: "كورنيش القواسم",
+  desc: "ممشى بحري ومطاعم.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.7983,
+  lon: 55.9611
+},
+
+"الجزيرة الحمراء": {
+  title: "الجزيرة الحمراء",
+  desc: "قرية تراثية مهجورة تُعرف بقرية الأشباح.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.7083,
+  lon: 55.8000
+},
+
+"مزرعة لآلئ السويدي": {
+  title: "مزرعة لآلئ السويدي",
+  desc: "مزرعة لؤلؤ تقدم تجربة تراثية.",
+  price: "150 درهم",
+  time: "10:00 ص - 5:00 م",
+  lat: 25.8500,
+  lon: 56.0500
+},
+
+"شاطئ فلامنجو": {
+  title: "شاطئ فلامنجو",
+  desc: "شاطئ شهير بتمثالي فلامنجو.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.8167,
+  lon: 55.9833
+},
+
+"مخيم بير جريلز": {
+  title: "مخيم بير جريلز",
+  desc: "مخيم للمغامرات وتجارب البقاء.",
+  price: "متفاوت",
+  time: "مفتوح",
+  lat: 25.9333,
+  lon: 56.1500
+        },
+// الفجيرة
+"قلعة الفجيرة": {
+  title: "قلعة الفجيرة",
+  desc: "واحدة من أقدم القلاع في الدولة.",
+  price: "مجاني",
+  time: "8:00 ص - 5:00 م",
+  lat: 25.1389,
+  lon: 56.3361
+},
+
+"مسجد البدية": {
+  title: "مسجد البدية",
+  desc: "أقدم مسجد قائم في الإمارات.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4392,
+  lon: 56.3539
+},
+
+"جزيرة سنوبي": {
+  title: "جزيرة سنوبي",
+  desc: "وجهة للغوص والسنوركلينج.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.4933,
+  lon: 56.3636
+},
+
+"كورنيش الفجيرة": {
+  title: "كورنيش الفجيرة",
+  desc: "واجهة بحرية جميلة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1167,
+  lon: 56.3500
+},
+
+"محمية وادي الوريعة": {
+  title: "محمية وادي الوريعة",
+  desc: "محمية طبيعية وشلالات.",
+  price: "مغلق (تصريح)",
+  time: "مغلق",
+  lat: 25.3944,
+  lon: 56.2722
+},
+
+"دبا الفجيرة": {
+  title: "دبا الفجيرة",
+  desc: "مدينة ساحلية وتاريخية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.5925,
+  lon: 56.2617
+},
+
+"متحف الفجيرة": {
+  title: "متحف الفجيرة",
+  desc: "يعرض آثار وتراث المنطقة.",
+  price: "5 دراهم",
+  time: "8:00 ص - 6:30 م",
+  lat: 25.1367,
+  lon: 56.3350
+},
+
+"حدائق عين مضب": {
+  title: "حدائق عين مضب",
+  desc: "حديقة وينابيع مياه كبريتية.",
+  price: "5 دراهم",
+  time: "10:00 ص - 10:00 م",
+  lat: 25.1417,
+  lon: 56.3250
+},
+
+"مسجد الشيخ زايد الفجيرة": {
+  title: "مسجد الشيخ زايد الفجيرة",
+  desc: "ثاني أكبر مسجد في الدولة.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1222,
+  lon: 56.3250
+},
+
+"شاطئ المظلات": {
+  title: "شاطئ المظلات",
+  desc: "شاطئ عائلي حديث.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.1583,
+  lon: 56.3667
+},
+
+"الفجيرة مول": {
+  title: "الفجيرة مول",
+  desc: "مركز تسوق.",
+  price: "مجاني",
+  time: "10:00 ص - 11:00 م",
+  lat: 25.1333,
+  lon: 56.3167
+},
+
+"عين مضب الكبريتية": {
+  title: "عين مضب الكبريتية",
+  desc: "مياه علاجية.",
+  price: "5 دراهم",
+  time: "مفتوح",
+  lat: 25.1417,
+  lon: 56.3250
+},
+
+"شاطئ قدفع": {
+  title: "شاطئ قدفع",
+  desc: "شاطئ هادئ.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3000,
+  lon: 56.3667
+},
+
+"شاطئ العقة": {
+  title: "شاطئ العقة",
+  desc: "منطقة منتجعات وشواطئ.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.5000,
+  lon: 56.3667
+},
+
+"ساندي بيتش": {
+  title: "ساندي بيتش",
+  desc: "منتجع وشاطئ للغوص.",
+  price: "متفاوت",
+  time: "مفتوح",
+  lat: 25.4917,
+  lon: 56.3667
+        },
+// أم القيوين
+"حصن أم القيوين": {
+  title: "حصن أم القيوين",
+  desc: "متحف وحصن تاريخي.",
+  price: "4 دراهم",
+  time: "8:00 ص - 2:00 م",
+  lat: 25.5864,
+  lon: 55.5761
+},
+
+"دريم لاند أكوا بارك": {
+  title: "دريم لاند أكوا بارك",
+  desc: "حديقة ألعاب مائية كلاسيكية.",
+  price: "160 درهم",
+  time: "10:00 ص - 6:00 م",
+  lat: 25.5947,
+  lon: 55.6633
+},
+
+"شاطئ القرم": {
+  title: "شاطئ القرم",
+  desc: "شاطئ يطل على أشجار القرم.",
+  price: "20 درهم",
+  time: "مفتوح",
+  lat: 25.5167,
+  lon: 55.5833
+},
+
+"جزيرة السينية": {
+  title: "جزيرة السينية",
+  desc: "محمية طبيعية للطيور والغزلان.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.6167,
+  lon: 55.6000
+},
+
+"جزيرة السينية": {
+  title: "جزيرة السينية",
+  desc: "جزيرة طبيعية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.6167,
+  lon: 55.6000
+},
+
+"كورنيش أم القيوين": {
+  title: "كورنيش أم القيوين",
+  desc: "ممشى هادئ.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.5933,
+  lon: 55.5633
+},
+
+"مركز كايت بيتش": {
+  title: "مركز كايت بيتش",
+  desc: "مركز للرياضات المائية والمطاعم.",
+  price: "متفاوت",
+  time: "7:00 ص - 10:00 م",
+  lat: 25.5167,
+  lon: 55.5833
+},
+
+"مركز أبحاث الأحياء البحرية": {
+  title: "مركز أبحاث الأحياء البحرية",
+  desc: "مركز علمي.",
+  price: "غير متاح",
+  time: "غير متاح",
+  lat: 25.5800,
+  lon: 55.5700
+},
+
+"الميناء القديم": {
+  title: "الميناء القديم",
+  desc: "منطقة تراثية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.5833,
+  lon: 55.5667
+},
+
+"فلج المعلا": {
+  title: "فلج المعلا",
+  desc: "واحة داخلية وتاريخية.",
+  price: "مجاني",
+  time: "مفتوح",
+  lat: 25.3500,
+  lon: 55.8500
+}
+
+
+    };
+
+    const searchInput = document.getElementById('search-input');
+    searchInput.addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        performSearch(this.value);
+      }
+    });
+
+    async function performSearch(query) {
+      if (!query) return;
+      if (query.trim().length < 2) {
+        showError('يرجى كتابة أكثر من حرف للبحث.');
+        return;
+      }
+      
+      // Check local DB first
+      const dbKey = query.toLowerCase().trim();
+      const localData = placesDB[dbKey];
+
+      if (localData && localData.lat && localData.lon) {
+        showPlace(localData.lat, localData.lon, localData.title, '25°C', 'متوسط', localData.time, localData.price, localData.desc);
+        return;
+      }
+
+      try {
+        // Search for the place using OpenStreetMap API (restricted to UAE for relevance)
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=ae&accept-language=ar&limit=1`);
+        const data = await response.json();
+        
+        if (data && data.length > 0) {
+          const place = data[0];
+          // Use local data if available, otherwise fallback to API/defaults
+          const title = localData ? localData.title : (place.name || query);
+          const desc = localData ? localData.desc : place.display_name;
+          const price = localData ? localData.price : 'غير متوفر';
+          const time = localData ? localData.time : 'غير متوفر';
+          
+          showPlace(parseFloat(place.lat), parseFloat(place.lon), title, '25°C', 'متوسط', time, price, desc);
+        } else {
+          showError('لم يتم العثور على المكان، يرجى المحاولة مرة أخرى.');
+        }
+      } catch (error) {
+        console.error('Search error:', error);
+        showError('حدث خطأ أثناء البحث.');
+      }
+    }
+  </script>
+</body>
+</html>
